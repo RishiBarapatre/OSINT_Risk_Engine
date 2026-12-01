@@ -55,7 +55,7 @@ class AnalyzeResponse(BaseModel):
     )
 
 
-@app.get("/health", status_code=status.HTTP_200_OK)
+@app.api_route("/health", methods=["GET", "HEAD"], status_code=status.HTTP_200_OK)
 def health_check():
     """Health check endpoint for container orchestrators and monitoring tools."""
     return {"status": "ok", "service": "OSINT Engine Active"}
